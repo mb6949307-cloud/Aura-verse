@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    
+    <!-- SEO & Social Sharing Meta Tags -->
+    <title>Anime Verse - Anime Canon & Watch Order Guide</title>
+    <meta name="description" content="Anime Verse is a modern, AI-powered anime guide that helps you explore canon episodes, filler lists, and watch orders with immersive, themed visuals for every series. Your portal to the anime universe." />
+    <meta name="keywords" content="anime, watch order, canon, filler, guide, naruto, bleach, one piece, dragon ball, Jujutsu Kaisen, attack on titan, demon slayer, animeverse, aurasync.world" />
+    <meta name="author" content="Anime Verse" />
+    <meta property="og:title" content="Anime Verse - Anime Canon & Watch Order Guide" />
+    <meta property="og:description" content="Explore anime watch orders and canon episodes with immersive, themed visuals. Your AI-powered guide to the anime universe." />
+    <meta property="og:image" content="https://aurasync.world/icon-512.svg" />
+    <meta property="og:url" content="https://aurasync.world" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anime Verse - Anime Canon & Watch Order Guide" />
+    <meta name="twitter:description" content="Explore anime watch orders and canon episodes with immersive, themed visuals. Your AI-powered guide to the anime universe." />
+    <meta name="twitter:image" content="https://aurasync.world/icon-512.svg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background-color: #000; /* AMOLED Black */
+        overflow-x: hidden;
+      }
+      .font-orbitron {
+        font-family: 'Orbitron', sans-serif;
+      }
+
+      /* Main container fade-in */
+      .app-container {
+        animation: fadeInApp 1s ease-in-out forwards;
+      }
+      @keyframes fadeInApp {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      /* Blurred Background Container */
+      .aura-background-blur {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        filter: blur(20px) brightness(0.4);
+        transform: scale(1.1);
+        transition: background-image 1s ease-in-out, opacity 1s ease-in-out, transform 0.2s linear;
+        z-index: -10;
+        opacity: 0;
+      }
+
+      /* Button Micro-animations */
+      .btn-aura {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+      }
+      .btn-aura:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 0 30px -5px var(--aura-color), 0 0 5px var(--aura-color-edge);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+      .btn-aura:active {
+        transform: translateY(0) scale(1);
+        filter: brightness(0.9);
+      }
+      
+      /* Google Play Badge */
+      .play-badge {
+        display: inline-block;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .play-badge:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255,255,255,0.2);
+      }
+
+      /* Glowing Text */
+      .text-glow {
+        text-shadow: 0 0 10px var(--aura-color), 0 0 20px var(--aura-color);
+      }
+      
+      /* --- Splash Screen --- */
+      .splash-screen { animation: fadeOut 1s ease-in-out 2.5s forwards; }
+      .splash-content { animation: fadeIn 1.5s ease-in-out 0.5s forwards; }
+
+      /* --- UI Animations --- */
+      .grimoire-enter { transform-origin: left center; animation: flip-in 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+      .scroll-enter { transform-origin: top center; animation: unfold 0.7s cubic-bezier(0.2, 1, 0.3, 1) forwards; }
+      .details-glow { --aura-color-edge: var(--aura-color); animation: glow-border 4s ease-in-out infinite; }
+      
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+      @keyframes flip-in { from { transform: perspective(1500px) rotateY(-90deg); opacity: 0; } to { transform: perspective(1500px) rotateY(0deg); opacity: 1; } }
+      @keyframes unfold { from { transform: scaleY(0); opacity: 0.5; } to { transform: scaleY(1); opacity: 1; } }
+      @keyframes glow-border { 0%, 100% { box-shadow: 0 0 60px -15px var(--aura-color), 0 0 5px 0px var(--aura-color-edge); } 50% { box-shadow: 0 0 75px 0px var(--aura-color), 0 0 15px 3px var(--aura-color-edge); } }
+      
+      /* --- Welcome Screen Anime Card --- */
+      .anime-card {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .anime-card:before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, var(--aura-color), transparent);
+        transition: all 0.5s;
+        opacity: 0.2;
+      }
+      .anime-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 0 40px -10px var(--aura-color);
+      }
+      .anime-card:hover:before {
+        left: 100%;
+      }
+
+      /* --- Themed Aura Loader --- */
+      .themed-loader-container { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .loader-animation { width: 150px; height: 150px; position: relative; }
+      /* Naruto Loader */
+      .loader-naruto .rasengan {
+        width: 100%; height: 100%; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,159,64,0.9) 30%, rgba(249, 115, 22, 0.5) 70%);
+        animation: swirl 1s linear infinite, pulse 2s ease-in-out infinite;
+        box-shadow: 0 0 30px #f97316;
+      }
+      /* Dragon Ball Loader */
+      .loader-dragon-ball .ki-charge { width: 100%; height: 100%; border-radius: 50%; position: relative; animation: pulse 1.5s ease-in-out infinite; }
+      .loader-dragon-ball .ki-spark {
+        position: absolute; width: 4px; background: #facc15; border-radius: 2px;
+        animation: ki-spark-anim 0.8s linear infinite;
+      }
+      @keyframes ki-spark-anim { from { transform: translateY(-50%) scaleY(0) rotate(var(--angle)); opacity: 1; } to { transform: translateY(-50%) scaleY(1.5) rotate(var(--angle)); opacity: 0; } }
+      /* Jujutsu Kaisen Loader */
+      .loader-jujutsu-kaisen .cursed-energy {
+        width: 100%; height: 100%; border-radius: 50%; position: relative;
+        background: radial-gradient(circle, rgba(255,100,150,0.2) 0%, rgba(190, 24, 93, 0.8) 40%, rgba(20,0,30,1) 70%);
+        animation: pulse-cursed 2.5s ease-in-out infinite;
+        box-shadow: 0 0 40px #be185d;
+        overflow: hidden;
+      }
+      .loader-jujutsu-kaisen .spark {
+        position: absolute;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, #fecdd3, transparent);
+        animation: criss-cross 1.5s linear infinite;
+        opacity: 0.7;
+      }
+      @keyframes pulse-cursed { 0%, 100% { transform: scale(0.95); box-shadow: 0 0 30px #be185d; } 50% { transform: scale(1.05); box-shadow: 0 0 50px #fda4af; } }
+      @keyframes criss-cross {
+        0% { transform: rotate(0deg) scaleY(0); }
+        50% { transform: rotate(180deg) scaleY(1); }
+        100% { transform: rotate(360deg) scaleY(0); }
+      }
+      /* Default Loader */
+      .loader-default .swirl { position: absolute; border-radius: 50%; border: 4px solid transparent; animation: swirl 2s linear infinite; }
+      .loader-default .swirl-1 { width: 100%; height: 100%; border-top-color: var(--aura-color); border-bottom-color: var(--aura-color); }
+      .loader-default .swirl-2 { width: 85%; height: 85%; border-left-color: var(--aura-color); border-right-color: var(--aura-color); animation-direction: reverse; }
+      .loader-default .glow { width: 70%; height: 70%; background-color: var(--aura-color); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+
+      @keyframes swirl { to { transform: rotate(360deg); } }
+      @keyframes pulse { 0%, 100% { transform: scale(0.9); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 0.9; } }
+
+      /* --- Themed Particle Effects --- */
+      .particles { position: fixed; inset: 0; z-index: -15; }
+      .particle { position: absolute; background-color: var(--aura-color); border-radius: 50%; opacity: 0; }
+      /* Naruto - Leaves */
+      @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+      .particles-naruto .particle {
+        width: 15px; height: 15px; background-color: #f97316; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        animation: fall linear infinite; animation-duration: 8s;
+      }
+      /* Bleach - Spirit Ribbons */
+      @keyframes drift { 0% { transform: translateX(-10vw) translateY(var(--y-start)) rotate(0); opacity: 0; } 20% { opacity: 0.7; } 80% { opacity: 0.7; } 100% { transform: translateX(110vw) translateY(var(--y-end)) rotate(360deg); opacity: 0; } }
+      .particles-bleach .particle {
+        width: 2px; height: 150px; background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.5), transparent); border-radius: 0;
+        animation: drift ease-in-out infinite;
+      }
+      /* Dragon Ball - Ki Sparks */
+      @keyframes ki-blast { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+      .particles-dragon-ball .particle {
+        background: radial-gradient(circle, #fef08a, #facc15 80%);
+        width: 8px; height: 8px; animation: ki-blast ease-out infinite; animation-duration: 0.5s;
+      }
+      /* One Piece - Water / Breeze */
+      @keyframes float { 0% { transform: translateX(-10vw); } 100% { transform: translateX(110vw); } }
+      .particles-one-piece .breeze { width: 200px; height: 2px; background: linear-gradient(to right, transparent, rgba(34, 211, 238, 0.4), transparent); animation: float linear infinite; }
+      .particles-one-piece .sparkle { width: 5px; height: 5px; background: #67e8f9; animation: pulse 3s ease-in-out infinite; }
+      /* Jujutsu Kaisen - Cursed Energy */
+      @keyframes cursed-drift { 0% { transform: scale(0) translateY(0); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: scale(1.2) translateY(-20px); opacity: 0; } }
+      .particles-jujutsu-kaisen .particle {
+        width: 30px; height: 30px; background: radial-gradient(circle, #fda4af, #be185d 80%);
+        filter: blur(5px); animation: cursed-drift ease-in-out infinite; animation-duration: 10s;
+      }
+
+      /* --- Canvas Starfield Background --- */
+      #starfield-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -19;
+        animation: fadeInCanvas 2s ease-in;
+      }
+      @keyframes fadeInCanvas {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "vite": "https://aistudiocdn.com/vite@^7.1.10",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.0.4",
+    "vite-plugin-pwa": "https://aistudiocdn.com/vite-plugin-pwa@^1.1.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
